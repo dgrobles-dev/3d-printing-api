@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Pedidos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="#">Impresion3DAstur</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/menu}">Menú</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/clientes">Clientes</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/empleados">Empleados</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/impresiones3d">Impresiones 3D</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/localidades">Localidades</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/tiendas">Tiendas</a>
+        </li>
+        <li class="nav-item active">
+          <a class="nav-link" href="/pedidos">Pedidos</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/pedidos/crear">Crear Pedido</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <h1 class="mb-4">Lista de Pedidos</h1>
+  <table class="table table-striped table-hover">
+    <thead class="table-primary">
+    <tr>
+      <th>ID Pedido</th>
+      <th>Cliente ID</th>
+      <th>Tienda ID</th>
+      <th>Fecha Pedido</th>
+      <th>Estado</th>
+      <th>Total</th>
+      <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="pedido : ${pedidos}">
+      <td th:text="${pedido.idPedido}">ID Pedido</td>
+      <td th:text="${pedido.clienteId}">Cliente ID</td>
+      <td th:text="${pedido.tiendaId}">Tienda ID</td>
+      <td th:text="${#temporals.format(pedido.fechaPedido, 'dd-MM-yyyy')}">Fecha Pedido</td>
+      <td th:text="${pedido.estado}">Estado</td>
+      <td th:text="${pedido.total}">Total</td>
+      <td>
+        <a th:href="@{/pedidos/detalle/{id}(id=${pedido.idPedido})}" class="btn btn-info btn-sm">Detalle</a>
+        <a th:href="@{/pedidos/editar/{id}(id=${pedido.idPedido})}" class="btn btn-warning btn-sm">Editar</a>
+        <a th:href="@{/pedidos/eliminar/{id}(id=${pedido.idPedido})}"
+           class="btn btn-danger btn-sm"
+           onclick="return confirm('¿Está seguro de eliminar este pedido?');">
+          Eliminar
+        </a>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+  <a href="/pedidos/crear" class="btn btn-primary">Crear Nuevo Pedido</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

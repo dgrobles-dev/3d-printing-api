@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar Sesión - Impresión 3D Asturias</title>
+    <!-- Incluye Tailwind CSS desde CDN para un estilo rápido y moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body>
+
+<div class="w-full max-w-md bg-white p-8 rounded-xl shadow-2xl border border-gray-100">
+    <h1 class="text-3xl font-extrabold text-center text-indigo-700 mb-6">Acceso al Sistema</h1>
+    <p class="text-center text-gray-500 mb-8">Introduce tus credenciales (Gestor o Cliente)</p>
+
+    <!--
+        El formulario apunta a la URL de login por defecto de Spring Security (/login)
+        con el método POST. Spring Security maneja esta solicitud automáticamente.
+    -->
+    <form th:action="@{/login}" method="post" class="space-y-6">
+
+        <!-- Mensaje de Error (si el login falla) -->
+        <div th:if="${param.error}" class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-lg" role="alert">
+            <p class="font-bold">Error de autenticación</p>
+            <p>Email o contraseña incorrectos. Por favor, inténtalo de nuevo.</p>
+        </div>
+
+        <!-- Campo de Email (usado como 'username' por Spring Security) -->
+        <div>
+            <label for="username" class="block text-sm font-medium text-gray-700 mb-1">Email / Nombre de Usuario</label>
+            <input type="email"
+                   id="username"
+                   name="username"
+                   required
+                   autocomplete="email"
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out"
+                   placeholder="ej: juan.perez@example.com">
+        </div>
+
+        <!-- Campo de Contraseña -->
+        <div>
+            <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Contraseña</label>
+            <input type="password"
+                   id="password"
+                   name="password"
+                   required
+                   autocomplete="current-password"
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out"
+                   placeholder="••••••••">
+        </div>
+
+        <!-- Botón de Enviar -->
+        <div>
+            <button type="submit"
+                    class="w-full flex justify-center py-2 px-4 border border-transparent rounded-lg shadow-md text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 ease-in-out">
+                Iniciar Sesión
+            </button>
+        </div>
+
+    </form>
+
+    <div class="mt-6 text-center">
+        <p class="text-sm text-gray-600">
+            ¿Nuevo cliente?
+            <!-- Deberás crear este enlace de registro más tarde -->
+            <a href="/registro" class="font-medium text-indigo-600 hover:text-indigo-500">Regístrate aquí</a>
+        </p>
+    </div>
+</div>
+
+</body>
+</html>

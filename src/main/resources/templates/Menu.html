@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Menú Principal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .menu-container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 15px;
+        }
+
+        a {
+            display: block;
+            padding: 10px 20px;
+            text-decoration: none;
+            color: #007bff;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        a:hover {
+            background-color: #007bff;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+<div class="menu-container">
+    <h1>Menú Principal</h1>
+    <ul>
+        <li><a th:href="@{/clientes}">Listar Clientes</a></li>
+        <li><a th:href="@{/tiendas}">Listar Tiendas</a></li>
+        <li><a th:href="@{/empleados}">Listar Empleados</a></li>
+        <li><a th:href="@{/pedidos}">Listar Pedidos</a></li>
+        <li><a th:href="@{/impresiones3d}">Listar Impresiones 3D</a></li>
+        <li><a th:href="@{/localidades}">Listar Localidades</a></li>
+    </ul>
+</div>
+</body>
+</html>

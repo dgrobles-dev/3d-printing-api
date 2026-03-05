@@ -1,0 +1,60 @@
+/* static/css/estilos.css */
+body {
+    font-family: sans-serif;
+    background-color: #f8f9fa; /* Fondo gris claro */
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: #ffffff !important; /* Texto blanco importante para sobrescribir estilos de Bootstrap */
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.8); /* Color de los links de navegación */
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+    color: white; /* Color de los links al pasar el ratón */
+}
+
+.table th {
+    background-color: #007bff; /* Color de la cabecera de la tabla (azul primario de Bootstrap) */
+    color: white;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.btn-info {
+    background-color: #17a2b8; /* Azul claro */
+    border-color: #17a2b8;
+}
+
+.btn-warning {
+    background-color: #ffc107; /* Amarillo */
+    border-color: #ffc107;
+    color: #212529; /* Texto negro para contraste */
+}
+
+.btn-danger {
+    background-color: #dc3545; /* Rojo */
+    border-color: #dc3545;
+}
+
+.btn-sm {
+    padding: 0.2rem 0.5rem; /* Reducir el tamaño de los botones pequeños */
+    font-size: 0.8rem;
+}
+
+.container {
+    margin-top: 20px; /* Añadir un margen superior al contenedor principal */
+}
+
+h1 {
+    color: #343a40; /* Color del encabezado principal (gris oscuro) */
+}
+
+/* Puedes añadir más estilos personalizados aquí para "Impresion3DAstur" */

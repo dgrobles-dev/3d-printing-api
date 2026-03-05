@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Crear Impresión 3D</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="container mt-4">
+  <h2>Crear Nueva Impresión 3D</h2>
+  <form th:action="@{/impresiones3d/guardar}" th:object="${impresion3D}" method="post">
+    <div class="mb-3">
+      <label for="impresion" class="form-label">Impresión:</label>
+      <input type="text" th:field="*{impresion}" class="form-control" id="impresion" required>
+    </div>
+    <div class="mb-3">
+      <label for="descripcion" class="form-label">Descripción:</label>
+      <textarea th:field="*{descripcion}" class="form-control" id="descripcion"></textarea>
+    </div>
+    <div class="mb-3">
+      <label for="material" class="form-label">Material:</label>
+      <input type="text" th:field="*{material}" class="form-control" id="material">
+    </div>
+    <div class="mb-3">
+      <label for="color" class="form-label">Color:</label>
+      <input type="text" th:field="*{color}" class="form-control" id="color">
+    </div>
+    <div class="mb-3">
+      <label for="dimensiones" class="form-label">Dimensiones:</label>
+      <input type="text" th:field="*{dimensiones}" class="form-control" id="dimensiones">
+    </div>
+    <div class="mb-3">
+      <label for="precio" class="form-label">Precio:</label>
+      <input type="number" step="0.01" th:field="*{precio}" class="form-control" id="precio" required>
+    </div>
+    <div class="mb-3">
+      <label for="pedidoId" class="form-label">Pedido:</label>
+      <select th:field="*{pedidoId}" class="form-control" id="pedidoId" required>
+        <option value="">Seleccionar Pedido</option>
+        <option th:each="pedido : ${pedidos}" th:value="${pedido.idPedido}" th:text="${pedido.idPedido}"></option>
+      </select>
+    </div>
+    <div class="d-flex justify-content-end">
+      <button type="submit" class="btn btn-primary">Guardar Impresión</button>
+      <a th:href="@{/impresiones3d}" class="btn btn-secondary ms-2">Cancelar</a>
+    </div>
+  </form>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
